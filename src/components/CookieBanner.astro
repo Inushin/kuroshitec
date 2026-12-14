@@ -1,0 +1,138 @@
+---
+import { SITE } from '../config/site';
+---
+
+{
+	SITE.analyticsId && (
+		<div id="cookie-banner" class="cookie-banner" role="region" aria-label="Aviso de cookies" data-ga-id={SITE.analyticsId} hidden>
+			<p>
+				Usamos cookies de analítica (Google Analytics) para entender cómo se usa la web y mejorarla. Solo se activan si las
+				aceptas. Más información en la <a href="/politica-de-cookies/">política de cookies</a>.
+			</p>
+			<div class="actions">
+				<button type="button" class="btn secondary" data-consent="reject">Rechazar</button>
+				<button type="button" class="btn primary" data-consent="accept">Aceptar</button>
+			</div>
+		</div>
+	)
+}
+
+<script>
+	const KEY = 'ks-consent';
+	const banner = document.getElementById('cookie-banner');
+	const w = window as any;
+
+	function loadAnalytics(id: string) {
+		if (w.__gaLoaded) return;
+		w.__gaLoaded = true;
+		const s = document.createElement('script');
+		s.async = true;
+		s.src = `https://www.googletagmanager.com/gtag/js?id=${id}`;
+		document.head.appendChild(s);
+		w.dataLayer = w.dataLayer || [];
+		w.gtag = function () {
+			w.dataLayer.push(arguments);
+		};
+		w.gtag('js', new Date());
+		w.gtag('config', id);
+	}
+
+	function read(): string | null {
+		try {
+			return localStorage.getItem(KEY);
+		} catch {
+			return null;
+		}
+	}
+
+	if (banner) {
+		const id = banner.dataset.gaId!;
+		const saved = read();
+		if (saved === 'accepted') loadAnalytics(id);
+		else if (saved !== 'rejected') banner.hidden = false;
+
+		banner.addEventListener('click', (e) => {
+			const btn = (e.target as Element).closest<HTMLElement>('[data-consent]');
+			if (!btn) return;
+			const accepted = btn.dataset.consent === 'accept';
+			try {
+				localStorage.setItem(KEY, accepted ? 'accepted' : 'rejected');
+			} catch {}
+			banner.hidden = true;
+			if (accepted) loadAnalytics(id);
+		});
+
+		// Enlace "Configurar cookies" del pie de página
+		document.addEventListener('click', (e) => {
+			if ((e.target as Element).closest('[data-cookie-settings]')) {
+				try {
+					localStorage.removeItem(KEY);
+				} catch {}
+				banner.hidden = false;
+				banner.querySelector<HTMLElement>('[data-consent="accept"]')?.focus();
+			}
+		});
+	}
+</script>
+
+<style>
+	.cookie-banner {
+		position: fixed;
+		left: 1rem;
+		right: 1rem;
+		bottom: 1rem;
+		z-index: 10000;
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
+		max-width: 46rem;
+		margin-inline: auto;
+		padding: 1.25rem 1.5rem;
+		border: 1px solid var(--gray-800);
+		border-radius: 1rem;
+		background: var(--gray-999);
+		color: var(--gray-200);
+		font-size: var(--text-sm);
+		box-shadow: var(--shadow-lg);
+	}
+	.cookie-banner[hidden] {
+		display: none;
+	}
+	.cookie-banner p {
+		margin: 0;
+	}
+	.cookie-banner a {
+		color: var(--link-color);
+	}
+	.actions {
+		display: flex;
+		gap: 0.75rem;
+		justify-content: flex-end;
+	}
+	.btn {
+		cursor: pointer;
+		font: inherit;
+		font-family: var(--font-brand);
+		padding: 0.6rem 1.4rem;
+		border-radius: 999rem;
+		border: 1px solid var(--accent-regular);
+	}
+	.btn.primary {
+		background: var(--gradient-accent-orange);
+		color: var(--accent-text-over);
+	}
+	.btn.secondary {
+		background: transparent;
+		color: var(--gray-0);
+	}
+	@media (min-width: 50em) {
+		/* Esquina inferior derecha, compacto: no tapa el botón principal del hero */
+		.cookie-banner {
+			left: auto;
+			right: 1.5rem;
+			bottom: 1.5rem;
+			max-width: 24rem;
+			margin-inline: 0;
+		}
+	}
+</style>

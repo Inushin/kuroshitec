@@ -1,21 +1,28 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 import ContactCTA from '../components/ContactCTA.astro';
 import Hero from '../components/Hero.astro';
+
+import atWork from '../assets/ks-at-work.jpg';
 ---
 
-<BaseLayout title="Sobre Nosotros | KuroShi Tec" description="Conoce KuroShi Tec a fondo.">
+<BaseLayout
+	title="Sobre nosotros: programadores en Burgos"
+	description="Conoce a KuroShi Tec: desarrollo de software con calidad, transparencia y trato directo, desde Burgos y en remoto para toda España."
+>
 	<div class="stack gap-20">
-		<main class="wrapper about">
+		<div class="wrapper about">
 			<Hero
 				title="Sobre Nosotros"
 				tagline="Nos alegra que quieras conocernos un poco más antes de decidirte, permítenos demostrar nuestra transparencia."
 			>
-				<img
-					width="1553"
-					height="873"
-					src="/assets/ks-at-work.jpg"
+				<Image
+					src={atWork}
+					width={1553}
+					widths={[640, 1024, 1553]}
+					sizes="(min-width: 50em) 60vw, 100vw"
 					alt="KuroShi Tec, tu aliado a la hora de digitalizar tus sueños."
 				/>
 			</Hero>
@@ -24,37 +31,35 @@ import Hero from '../components/Hero.astro';
 				<h2 class="section-title">¿Qué hay detrás de KuroShi Tec?</h2>
 				<div class="content">
 					<p>
-						Para responder esto... deberíamos preguntarlos: ¿por qué se crea KuroShi Tec? Si bien
-                        son dos preguntas distintas, están relacionadas entre sí. <a href="https://kuroshitec.com/">KuroShi Tec</a> se crea con la 
-                        intención de crear AUTÉNTICO software de calidad, que busque mejorar día a día, así
-                        como utilizar la tecnología más puntera y que mejor se adapta a cada situación.
-		   			</p>
-                <br/>       
+						Para responder esto... deberíamos preguntarnos: ¿por qué se crea KuroShi Tec? Si bien son dos preguntas
+						distintas, están relacionadas entre sí. <a href="/">KuroShi Tec</a> se crea con la intención de crear AUTÉNTICO
+						software de calidad, que busque mejorar día a día, así como utilizar la tecnología más puntera y que mejor se
+						adapta a cada situación.
+					</p>
+					<br />
 					<p>
-						Tras pasar por otras empresas del sector, grandes consultorías que ofrecen productos
-                        en plazos irreales y con equipos poco cualificados, decidimos plantarnos y decir BASTA.
-                        Queremos llevar el software de marca nacional a otro nivel, ofreciendo calidad,
-                        transparencia, y soluciones eficaces y ajustadas a cada caso.
+						Tras pasar por otras empresas del sector, grandes consultorías que ofrecen productos en plazos irreales y con
+						equipos poco cualificados, decidimos plantarnos y decir BASTA. Queremos llevar el software de marca nacional a
+						otro nivel, ofreciendo calidad, transparencia, y soluciones eficaces y ajustadas a cada caso.
+					</p>
 				</div>
 			</section>
 			<section>
 				<h2 class="section-title">¿Desde dónde trabajamos?</h2>
 				<div class="content">
 					<p>
-                        Aunque estamos ubicados en Castilla y Leon, España, como "principal centro de operaciones"
-                        , en <a href="https://kuroshitec.com/">KuroShi Tec</a> apostamos por la potencia de
-                        internet y las enormes posibilidades que nos da el trabajar remotamente. Por esto mismo,
-                        ¡no tenemos fronteras y llegamos allá donde se nos necesite!
-                    </p>
+						Aunque estamos ubicados en Burgos (Castilla y León, España), como "principal centro de operaciones", en
+						<a href="/">KuroShi Tec</a> apostamos por la potencia de internet y las enormes posibilidades que nos da el trabajar
+						remotamente. Por esto mismo, ¡no tenemos fronteras y llegamos allá donde se nos necesite!
+					</p>
+					<br />
+					<p>
+						¿Tienes un negocio en la zona? Lee nuestra guía para
+						<a href="/moderniza-tu-negocio-en-burgos-con-kuroshitec/">digitalizar tu negocio en Burgos</a>.
+					</p>
 				</div>
 			</section>
-			<!--section>
-				<h2 class="section-title">¿Quiénes están desarrollando tus sueños?</h2>
-				<div class="content">
-					<p>officia unde omnis</p>
-				</div>
-			</section-->
-		</main>
+		</div>
 
 		<ContactCTA />
 	</div>
@@ -67,7 +72,7 @@ import Hero from '../components/Hero.astro';
 		gap: 3.5rem;
 	}
 
-	img {
+	.about :global(img) {
 		margin-top: 1.5rem;
 		border-radius: 1.5rem;
 		box-shadow: var(--shadow-md);

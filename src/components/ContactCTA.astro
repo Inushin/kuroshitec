@@ -1,46 +1,88 @@
 ---
-import CallToAction from './CallToAction.astro';
-import Icon from './Icon.astro';
+import MailtoButton from './MailtoButton.astro';
+import { SITE } from '../config/site';
+
+interface Props {
+	heading?: string;
+	text?: string;
+}
+const {
+	heading = '¿Quieres digitalizar tu negocio o idea?',
+	text = 'Cuéntanos qué necesitas y te respondemos con una propuesta ajustada a tu caso.',
+} = Astro.props;
 ---
 
-<aside>
-	<h2>¿Quieres digitalizar tu negocio o idea?</h2>
-	<CallToAction href="mailto:info@kuroshitec.com">
-		¡CONTÁCTANOS!
-		<Icon icon="email" size="1.2em" />
-	</CallToAction>
+<aside class="contact-cta" aria-labelledby="cta-title">
+	<h2 id="cta-title">{heading}</h2>
+	<p class="text">{text}</p>
+	<MailtoButton />
+	{
+		(SITE.whatsapp || SITE.bookingUrl) && (
+			<ul class="alt">
+				{SITE.whatsapp && (
+					<li>
+						<a href={`https://wa.me/${SITE.whatsapp}`} data-cta="cta-whatsapp" rel="noopener">
+							Escríbenos por WhatsApp
+						</a>
+					</li>
+				)}
+				{SITE.bookingUrl && (
+					<li>
+						<a href={SITE.bookingUrl} data-cta="cta-booking" rel="noopener">
+							Reserva una llamada
+						</a>
+					</li>
+				)}
+			</ul>
+		)
+	}
 </aside>
 
 <style>
 	aside {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		gap: 3rem;
+		display: grid;
+		gap: 1.5rem;
+		justify-items: center;
+		text-align: center;
 		border-top: 1px solid var(--gray-800);
 		border-bottom: 1px solid var(--gray-800);
-		padding: 5rem 1.5rem;
+		padding: 4rem 1.5rem;
 		background-color: var(--gray-999_40);
 		box-shadow: var(--shadow-sm);
 	}
-
 	h2 {
-		font-size: var(--text-xl);
-		text-align: center;
-		max-width: 15ch;
+		font-size: var(--text-2xl);
+		max-width: 24ch;
 	}
-
+	.text {
+		margin: 0;
+		max-width: 50ch;
+		color: var(--gray-200);
+		font-size: var(--text-md);
+	}
+	.alt {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1.5rem;
+		justify-content: center;
+	}
+	.alt a {
+		color: var(--link-color);
+		font-weight: 600;
+	}
 	@media (min-width: 50em) {
 		aside {
-			padding: 7.5rem;
-			flex-direction: row;
-			flex-wrap: wrap;
-			justify-content: space-between;
+			padding: 6rem 7.5rem;
+			gap: 2rem;
 		}
-
 		h2 {
-			font-size: var(--text-3xl);
-			text-align: left;
+			font-size: var(--text-4xl);
+		}
+		.text {
+			font-size: var(--text-lg);
 		}
 	}
 </style>

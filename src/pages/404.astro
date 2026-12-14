@@ -1,8 +1,12 @@
 ---
-import Hero from '../components/Hero.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import CallToAction from '../components/CallToAction.astro';
 ---
 
-<BaseLayout title="Not Found" description="404 Error — this page was not found">
-	<Hero title="Page Not Found" tagline="Not found" />
+<BaseLayout title="Página no encontrada" description="La página que buscas no existe o ha cambiado de lugar." noindex>
+	<div class="wrapper stack gap-8" style="align-items:center;text-align:center;padding-bottom:5rem">
+		<Hero title="Página no encontrada" tagline="Puede que el enlace haya cambiado o que la dirección tenga un error." />
+		<CallToAction href="/">Volver al inicio</CallToAction>
+	</div>
 </BaseLayout>

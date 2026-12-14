@@ -1,9 +1,9 @@
 ---
 title: City Sentinel
 publishDate: 2019-10-02 00:00:00
-img: /assets/citysentinel.png
-img_alt: Software de monitorización del COVID y otras patológías sanitarias.
-description: |
+img: ../../assets/projects/citysentinel.png
+img_alt: Software de monitorización del COVID y otras patologías sanitarias.
+description: >-
   Software de monitorización y extracción de información de las aguas residuales para prevenir y enfrentar crisis sanitarias.
 tags:
   - Desarrollo Web

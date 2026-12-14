@@ -1,0 +1,65 @@
+---
+interface Props {
+	items: { q: string; a: string }[];
+	title?: string;
+}
+const { items, title = 'Preguntas frecuentes' } = Astro.props;
+---
+
+<section class="faq" aria-labelledby="faq-title">
+	<h2 id="faq-title">{title}</h2>
+	<div class="list">
+		{
+			items.map((item) => (
+				<details>
+					<summary>{item.q}</summary>
+					<p>{item.a}</p>
+				</details>
+			))
+		}
+	</div>
+</section>
+
+<style>
+	.faq {
+		display: grid;
+		gap: 1.5rem;
+		max-width: 52rem;
+		margin-inline: auto;
+		width: 100%;
+	}
+	h2 {
+		font-size: var(--text-2xl);
+	}
+	.list {
+		display: grid;
+		gap: 0.75rem;
+	}
+	details {
+		border: 1px solid var(--gray-800);
+		border-radius: 0.75rem;
+		padding: 1rem 1.25rem;
+		background-color: var(--gray-999_40);
+	}
+	summary {
+		cursor: pointer;
+		font-family: var(--font-brand);
+		font-weight: 500;
+		font-size: var(--text-md);
+		color: var(--gray-0);
+	}
+	summary:focus-visible {
+		outline: 3px solid var(--accent-light);
+		outline-offset: 4px;
+		border-radius: 0.25rem;
+	}
+	p {
+		margin: 0.75rem 0 0;
+		color: var(--gray-300);
+	}
+	@media (min-width: 50em) {
+		h2 {
+			font-size: var(--text-3xl);
+		}
+	}
+</style>

@@ -1,0 +1,129 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import MailtoButton from '../components/MailtoButton.astro';
+import { SITE } from '../config/site';
+import { breadcrumbs } from '../utils/seo';
+---
+
+<BaseLayout
+	title="Contacto y presupuesto"
+	description="Cuéntanos tu idea y te respondemos con una propuesta. Desarrollo web, apps y software a medida en Burgos y en toda España."
+	jsonLd={[
+		{ '@type': 'ContactPage', name: 'Contacto', url: `${SITE.url}/contacto/` },
+		breadcrumbs([{ name: 'Inicio', path: '/' }, { name: 'Contacto', path: '/contacto/' }]),
+	]}
+>
+	<div class="wrapper stack gap-10 lg:gap-20" style="padding-bottom:5rem">
+		<Hero
+			title="Hablemos de tu proyecto"
+			tagline="Escríbenos por correo y te responderemos lo antes posible con una propuesta ajustada a tu caso."
+			align="start"
+		/>
+		<div class="layout">
+			<section class="card" aria-labelledby="mail-title">
+				<h2 id="mail-title">Escríbenos</h2>
+				<MailtoButton />
+				<p class="tips-title">Para que podamos ayudarte más rápido, cuéntanos:</p>
+				<ul class="tips">
+					<li>Qué necesitas (web, app, software de gestión…).</li>
+					<li>A qué se dedica tu negocio o de qué trata tu idea.</li>
+					<li>Para cuándo lo necesitarías, aproximadamente.</li>
+				</ul>
+			</section>
+			<aside class="side">
+				<h2>Otras formas de contactar</h2>
+				<ul>
+					{
+						SITE.whatsapp && (
+							<li>
+								WhatsApp: <a href={`https://wa.me/${SITE.whatsapp}`} rel="noopener" data-cta="contacto-whatsapp">escríbenos</a>
+							</li>
+						)
+					}
+					{
+						SITE.bookingUrl && (
+							<li>
+								<a href={SITE.bookingUrl} rel="noopener" data-cta="contacto-booking">Reserva una llamada</a>
+							</li>
+						)
+					}
+					<li>
+						LinkedIn: <a href={SITE.social.linkedin} rel="noopener">perfil de {SITE.founder}</a>
+					</li>
+				</ul>
+				<p>
+					Estamos en {SITE.place.locality} ({SITE.place.region}) y trabajamos en remoto con clientes de toda España.
+				</p>
+			</aside>
+		</div>
+	</div>
+</BaseLayout>
+
+<style>
+	.layout {
+		display: grid;
+		gap: 3rem;
+	}
+	.card {
+		display: grid;
+		gap: 1.5rem;
+		justify-items: center;
+		text-align: center;
+		padding: 2rem 1.5rem;
+		border: 1px solid var(--gray-800);
+		border-radius: 1.5rem;
+		background-color: var(--gray-999_40);
+		box-shadow: var(--shadow-sm);
+	}
+	.card h2 {
+		font-size: var(--text-2xl);
+	}
+	.tips-title {
+		margin: 0.5rem 0 0;
+		color: var(--gray-200);
+		font-weight: 600;
+	}
+	.tips {
+		margin: 0;
+		padding-left: 1.25rem;
+		text-align: left;
+		color: var(--gray-300);
+		display: grid;
+		gap: 0.25rem;
+	}
+	.side {
+		display: grid;
+		gap: 1rem;
+		align-content: start;
+		color: var(--gray-300);
+	}
+	.side h2 {
+		font-size: var(--text-xl);
+		color: var(--gray-0);
+	}
+	.side ul {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: grid;
+		gap: 0.5rem;
+	}
+	.side p {
+		margin: 0;
+	}
+	.side a {
+		color: var(--link-color);
+		font-weight: 600;
+	}
+	@media (min-width: 50em) {
+		.layout {
+			grid-template-columns: 3fr 2fr;
+			gap: 4rem;
+			padding-inline: 2.5rem;
+		}
+		.card {
+			padding: 3rem 2.5rem;
+		}
+	}
+</style>

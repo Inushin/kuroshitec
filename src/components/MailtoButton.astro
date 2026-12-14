@@ -1,0 +1,82 @@
+---
+import CallToAction from './CallToAction.astro';
+import Icon from './Icon.astro';
+import { SITE } from '../config/site';
+
+const subject = 'Consulta desde kuroshitec.com';
+const body = [
+	'Hola:',
+	'',
+	'Me gustaría información sobre:',
+	'',
+	'- Qué necesito (web, app, software de gestión…):',
+	'- Tipo de negocio o proyecto:',
+	'- Plazo aproximado:',
+	'',
+	'Un saludo,',
+	'',
+].join('\n');
+const href = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+---
+
+<div class="mailto">
+	<CallToAction href={href} data-cta="mailto">
+		Escríbenos por correo <Icon icon="paper-plane-tilt" size="1.2em" />
+	</CallToAction>
+	<p class="addr">
+		o escribe a <a href={`mailto:${SITE.email}`} data-cta="mailto-addr">{SITE.email}</a>
+		<button type="button" class="copy" data-copy={SITE.email}>Copiar</button>
+	</p>
+</div>
+
+<script>
+	// Para quien no tiene programa de correo configurado: copiar la dirección.
+	document.addEventListener('click', async (e) => {
+		const btn = (e.target as Element).closest<HTMLButtonElement>('button[data-copy]');
+		if (!btn) return;
+		const original = btn.textContent;
+		try {
+			await navigator.clipboard.writeText(btn.dataset.copy ?? '');
+			btn.textContent = '¡Copiado!';
+		} catch {
+			btn.textContent = 'Selecciónalo y cópialo';
+		}
+		setTimeout(() => (btn.textContent = original), 2000);
+	});
+</script>
+
+<style>
+	.mailto {
+		display: grid;
+		gap: 1rem;
+		justify-items: center;
+	}
+	.addr {
+		margin: 0;
+		color: var(--gray-300);
+		font-size: var(--text-sm);
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		justify-content: center;
+		align-items: center;
+	}
+	.addr a {
+		color: var(--link-color);
+		font-weight: 600;
+	}
+	.copy {
+		cursor: pointer;
+		font: inherit;
+		font-size: var(--text-sm);
+		color: var(--gray-0);
+		background: transparent;
+		border: 1px solid var(--gray-300);
+		border-radius: 999rem;
+		padding: 0.15rem 0.8rem;
+	}
+	.copy:hover,
+	.copy:focus-visible {
+		border-color: var(--accent-regular);
+	}
+</style>

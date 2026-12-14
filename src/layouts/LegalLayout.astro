@@ -1,0 +1,74 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+
+interface Props {
+	title: string;
+	description: string;
+}
+const { title, description } = Astro.props;
+---
+
+<BaseLayout title={title} description={description}>
+	<div class="stack gap-20">
+		<div class="wrapper legal">
+			<h1>{title}</h1>
+			<p class="updated">Última actualización: 15 de noviembre de 2026</p>
+			<slot />
+		</div>
+		<ContactCTA heading="¿Tienes alguna duda?" text="Escríbenos y te respondemos lo antes posible." />
+	</div>
+</BaseLayout>
+
+<style>
+	.legal {
+		max-width: 52rem;
+		display: grid;
+		gap: 1rem;
+		color: var(--gray-200);
+	}
+	h1 {
+		font-size: var(--text-3xl);
+		color: var(--gray-0);
+	}
+	.updated {
+		margin: 0;
+		color: var(--gray-400);
+		font-size: var(--text-sm);
+	}
+	.legal :global(h2) {
+		margin-top: 1.5rem;
+		font-size: var(--text-xl);
+		color: var(--gray-0);
+	}
+	.legal :global(p),
+	.legal :global(li) {
+		line-height: 1.7;
+	}
+	.legal :global(p) {
+		margin: 0;
+	}
+	.legal :global(a) {
+		color: var(--link-color);
+	}
+	.legal :global(table) {
+		width: 100%;
+		border-collapse: collapse;
+		font-size: var(--text-sm);
+	}
+	.legal :global(th),
+	.legal :global(td) {
+		text-align: left;
+		padding: 0.6rem 0.75rem;
+		border: 1px solid var(--gray-800);
+		vertical-align: top;
+	}
+	.legal :global(.pending) {
+		background: hsla(45, 100%, 50%, 0.25);
+		padding: 0 0.25rem;
+		border-radius: 0.25rem;
+	}
+	.table-wrap {
+		overflow-x: auto;
+	}
+</style>

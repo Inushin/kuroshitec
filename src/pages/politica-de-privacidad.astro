@@ -1,0 +1,56 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { SITE } from '../config/site';
+const { titular, nif, domicilio } = SITE.legal;
+---
+
+<LegalLayout
+	title="Política de privacidad"
+	description="Información sobre cómo tratamos los datos personales que nos facilitas al escribirnos por correo electrónico."
+>
+	<h2>1. Responsable del tratamiento</h2>
+	<ul>
+		<li>Responsable: {titular}</li>
+		{nif && <li>NIF/NIE: {nif}</li>}
+		{domicilio && <li>Domicilio: {domicilio}</li>}
+		<li>Contacto: <a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+	</ul>
+
+	<h2>2. Qué datos tratamos y para qué</h2>
+	<p>
+		Tratamos los datos que nos facilitas por correo electrónico (nombre, correo
+		electrónico y el contenido de tu mensaje) con la única finalidad de atender tu consulta y, en su caso, enviarte una
+		propuesta o presupuesto.
+	</p>
+
+	<h2>3. Base jurídica</h2>
+	<p>
+		La base jurídica es tu consentimiento (artículo 6.1.a del RGPD), que prestas al escribirnos voluntariamente, y, si solicitas un presupuesto, la aplicación de medidas precontractuales a petición tuya (artículo 6.1.b).
+	</p>
+
+	<h2>4. Destinatarios</h2>
+	<p>
+		No cedemos tus datos a terceros salvo obligación legal. Para prestar el servicio podemos apoyarnos en proveedores que
+		actúan como encargados del tratamiento, como el proveedor de correo electrónico y el de alojamiento web.
+	</p>
+
+	<h2>5. Plazo de conservación</h2>
+	<p>
+		Conservaremos tus datos durante el tiempo necesario para atender tu consulta y, después, durante los plazos exigidos por
+		la normativa aplicable. Si no se llega a formalizar ninguna relación, los eliminaremos pasado un tiempo razonable.
+	</p>
+
+	<h2>6. Tus derechos</h2>
+	<p>
+		Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad
+		escribiendo a <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. Si consideras que tus datos no se han tratado
+		correctamente, puedes presentar una reclamación ante la Agencia Española de Protección de Datos
+		(<a href="https://www.aepd.es" rel="noopener">www.aepd.es</a>).
+	</p>
+
+	<h2>7. Cookies</h2>
+	<p>
+		Consulta la <a href="/politica-de-cookies/">política de cookies</a> para conocer qué tecnologías usamos y cómo gestionar
+		tu consentimiento.
+	</p>
+</LegalLayout>

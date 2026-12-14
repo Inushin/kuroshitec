@@ -1,0 +1,147 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+import CallToAction from '../components/CallToAction.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+import Faq from '../components/Faq.astro';
+import Hero from '../components/Hero.astro';
+import Icon from '../components/Icon.astro';
+import Process from '../components/Process.astro';
+import { SITE } from '../config/site';
+import { faq, services } from '../data/services';
+import { breadcrumbs } from '../utils/seo';
+
+const faqLd = {
+	'@type': 'FAQPage',
+	mainEntity: faq.map((f) => ({
+		'@type': 'Question',
+		name: f.q,
+		acceptedAnswer: { '@type': 'Answer', text: f.a },
+	})),
+};
+const serviceLd = services.map((s) => ({
+	'@type': 'Service',
+	name: s.title,
+	description: s.summary,
+	serviceType: s.title,
+	provider: { '@id': `${SITE.url}/#organization` },
+	areaServed: { '@type': 'Country', name: 'España' },
+}));
+---
+
+<BaseLayout
+	title="Servicios de desarrollo web y apps en Burgos"
+	description="Páginas web, software de gestión a medida, aplicaciones móviles y de escritorio para pymes y autónomos. Trato directo, sin intermediarios. Presupuesto a medida."
+	jsonLd={[breadcrumbs([{ name: 'Inicio', path: '/' }, { name: 'Servicios', path: '/servicios/' }]), faqLd, ...serviceLd]}
+>
+	<div class="stack gap-20 lg:gap-30">
+		<div class="wrapper stack gap-10 lg:gap-20">
+			<Hero
+				title="Servicios de desarrollo a medida"
+				tagline="Desde una web sencilla hasta una aplicación de gestión completa: elegimos contigo la solución que mejor encaja."
+				align="start"
+			/>
+
+			<div class="services">
+				{
+					services.map((s) => (
+						<section id={s.id} class="service" aria-labelledby={`${s.id}-title`}>
+							<div class="head">
+								<Icon icon={s.icon} color="var(--accent-regular)" size="2.5rem" gradient />
+								<h2 id={`${s.id}-title`}>{s.title}</h2>
+							</div>
+							<div class="body">
+								<p>{s.summary}</p>
+								<p class="ideal">
+									<strong>Ideal para:</strong>
+								</p>
+								<ul>
+									{s.idealFor.map((i) => <li>{i}</li>)}
+								</ul>
+								{s.example && (
+									<p>
+										Ejemplo: <a href={s.example.href}>{s.example.label}</a>
+									</p>
+								)}
+							</div>
+						</section>
+					))
+				}
+			</div>
+
+			<div class="cta-center">
+				<CallToAction href="/contacto/" data-cta="servicios-presupuesto">
+					Pide tu presupuesto
+					<Icon icon="arrow-right" size="1.2em" />
+				</CallToAction>
+			</div>
+		</div>
+
+		<div class="wrapper stack gap-20 lg:gap-30">
+			<Process />
+			<Faq items={faq} />
+		</div>
+
+		<ContactCTA />
+	</div>
+</BaseLayout>
+
+<style>
+	.services {
+		display: grid;
+		gap: 1.5rem;
+	}
+	.service {
+		display: grid;
+		gap: 1rem;
+		padding: 1.5rem;
+		border: 1px solid var(--gray-800);
+		border-radius: 1rem;
+		background-color: var(--gray-999_40);
+		box-shadow: var(--shadow-sm);
+		scroll-margin-top: 2rem;
+	}
+	.head {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+	}
+	h2 {
+		font-size: var(--text-xl);
+	}
+	.body {
+		display: grid;
+		gap: 0.5rem;
+		color: var(--gray-300);
+	}
+	.body p {
+		margin: 0;
+	}
+	.body ul {
+		margin: 0;
+		padding-left: 1.25rem;
+	}
+	.body a {
+		color: var(--link-color);
+		font-weight: 600;
+	}
+	.cta-center {
+		display: flex;
+		justify-content: center;
+	}
+	@media (min-width: 50em) {
+		.service {
+			grid-template-columns: 1fr 2fr;
+			gap: 3rem;
+			padding: 2.5rem;
+			border-radius: 1.5rem;
+		}
+		.head {
+			align-items: flex-start;
+			flex-direction: column;
+		}
+		h2 {
+			font-size: var(--text-2xl);
+		}
+	}
+</style>

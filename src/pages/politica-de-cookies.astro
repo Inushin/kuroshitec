@@ -1,0 +1,69 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { SITE } from '../config/site';
+---
+
+<LegalLayout
+	title="Política de cookies"
+	description="Qué cookies y tecnologías similares usa kuroshitec.com, para qué sirven y cómo puedes gestionarlas."
+>
+	<h2>¿Qué son las cookies?</h2>
+	<p>
+		Son pequeños archivos que se almacenan en tu dispositivo cuando visitas una web. Usamos únicamente las que se indican
+		a continuación.
+	</p>
+
+	<h2>Tecnologías que utilizamos</h2>
+	<div class="table-wrap">
+		<table>
+			<thead>
+				<tr>
+					<th>Nombre</th>
+					<th>Tipo</th>
+					<th>Finalidad</th>
+					<th>Duración</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td><code>theme</code> (almacenamiento local)</td>
+					<td>Técnica (propia)</td>
+					<td>Recordar tu preferencia de tema claro u oscuro.</td>
+					<td>Hasta que la borres</td>
+				</tr>
+				<tr>
+					<td><code>ks-consent</code> (almacenamiento local)</td>
+					<td>Técnica (propia)</td>
+					<td>Recordar tu decisión sobre las cookies.</td>
+					<td>Hasta que la borres</td>
+				</tr>
+				{
+					SITE.analyticsId && (
+						<tr>
+							<td>
+								<code>_ga</code>, <code>_ga_*</code>
+							</td>
+							<td>Analítica (terceros: Google)</td>
+							<td>Medir de forma estadística el uso de la web (Google Analytics 4). Solo se activan si las aceptas.</td>
+							<td>Hasta 2 años</td>
+						</tr>
+					)
+				}
+			</tbody>
+		</table>
+	</div>
+
+	<h2>Cómo gestionar tu consentimiento</h2>
+	<p>
+		Al entrar por primera vez te mostramos un aviso para que aceptes o rechaces las cookies de analítica. Puedes cambiar tu
+		decisión en cualquier momento desde el enlace «Configurar cookies» del pie de página. También puedes bloquear o eliminar
+		las cookies desde la configuración de tu navegador.
+	</p>
+
+	<h2>Transferencias internacionales</h2>
+	<p>
+		Si aceptas las cookies de analítica, Google LLC puede tratar datos fuera del Espacio Económico Europeo conforme a los
+		mecanismos de transferencia internacional que ofrece. Puedes consultar su información en la política de privacidad de
+		Google.
+	</p>
+</LegalLayout>

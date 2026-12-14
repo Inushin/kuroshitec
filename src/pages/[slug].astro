@@ -1,0 +1,94 @@
+---
+import { getCollection, render } from 'astro:content';
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+import ContactCTA from '../components/ContactCTA.astro';
+import Hero from '../components/Hero.astro';
+import { SITE } from '../config/site';
+import { breadcrumbs } from '../utils/seo';
+
+// Cada archivo de src/content/guias/ se publica en /<nombre-del-archivo>/
+export async function getStaticPaths() {
+	const guias = await getCollection('guias');
+	return guias.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { data } = entry;
+const path = `/${entry.id}/`;
+
+const article = {
+	'@type': 'BlogPosting',
+	headline: data.title,
+	description: data.description,
+	datePublished: data.publishDate.toISOString(),
+	dateModified: (data.updatedDate ?? data.publishDate).toISOString(),
+	inLanguage: 'es-ES',
+	mainEntityOfPage: new URL(path, SITE.url).href,
+	author: { '@type': 'Person', name: SITE.founder },
+	publisher: { '@id': `${SITE.url}/#organization` },
+};
+---
+
+<BaseLayout
+	title={data.seoTitle ?? data.title}
+	description={data.description}
+	type="article"
+	publishedTime={data.publishDate}
+	modifiedTime={data.updatedDate ?? data.publishDate}
+	jsonLd={[article, breadcrumbs([{ name: 'Inicio', path: '/' }, { name: data.title, path }])]}
+>
+	<div class="stack gap-20">
+		<div class="article-header-wrapper stack gap-8">
+			<Hero title={data.title} tagline={data.description} align="start" />
+			{
+				data.heroImage && (
+					<img class="hero-img" loading="eager" decoding="async" width="1200" height="675" src={data.heroImage} alt={data.heroAlt ?? ''} />
+				)
+			}
+		</div>
+		<article class="article-wrapper stack gap-8 prose">
+			<Content />
+		</article>
+		<ContactCTA heading="¿Hablamos de tu negocio?" text="Cuéntanos qué quieres mejorar y te proponemos por dónde empezar." />
+	</div>
+</BaseLayout>
+
+<style>
+	.hero-img {
+		width: 100%;
+		height: auto;
+		aspect-ratio: 16 / 9;
+		object-fit: cover;
+		border-radius: 1.5rem;
+		box-shadow: var(--shadow-md);
+	}
+	.prose :global(h2) {
+		margin-top: 1.5rem;
+		font-size: var(--text-2xl);
+	}
+	.prose :global(h3) {
+		margin-top: 0.5rem;
+		font-size: var(--text-lg);
+	}
+	.prose :global(p),
+	.prose :global(li) {
+		color: var(--gray-200);
+		font-size: var(--text-md);
+		line-height: 1.7;
+	}
+	.prose :global(a) {
+		color: var(--link-color);
+		font-weight: 600;
+	}
+	.prose :global(img) {
+		width: 100%;
+		height: auto;
+		aspect-ratio: 16 / 9;
+		object-fit: cover;
+		border-radius: 1.5rem;
+		box-shadow: var(--shadow-sm);
+	}
+</style>

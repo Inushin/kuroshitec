@@ -1,0 +1,93 @@
+---
+import Icon from './Icon.astro';
+import { services } from '../data/services';
+---
+
+<section class="services" aria-labelledby="services-title">
+	<header class="stack gap-2 lg:gap-4">
+		<h2 id="services-title">Qué podemos hacer por tu negocio</h2>
+		<p>Soluciones a medida, sin intermediarios, adaptadas a tus necesidades y a tu presupuesto.</p>
+	</header>
+	<ul class="grid">
+		{
+			services.map((s) => (
+				<li class="card">
+					<Icon icon={s.icon} color="var(--accent-regular)" size="2.5rem" gradient />
+					<h3>{s.title}</h3>
+					<p>{s.summary}</p>
+					<a href={`/servicios/#${s.id}`}>Saber más <span aria-hidden="true">→</span></a>
+				</li>
+			))
+		}
+	</ul>
+</section>
+
+<style>
+	.services {
+		display: grid;
+		gap: 2rem;
+	}
+	header {
+		text-align: center;
+		justify-self: center;
+		max-width: 50ch;
+		color: var(--gray-300);
+		font-size: var(--text-md);
+	}
+	h2 {
+		font-size: var(--text-2xl);
+	}
+	.grid {
+		display: grid;
+		gap: 1rem;
+		list-style: none;
+		padding: 0;
+		margin: 0;
+	}
+	.card {
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+		padding: 1.5rem;
+		border: 1px solid var(--gray-800);
+		border-radius: 1rem;
+		background-color: var(--gray-999_40);
+		box-shadow: var(--shadow-sm);
+	}
+	.card h3 {
+		font-size: var(--text-lg);
+	}
+	.card p {
+		margin: 0;
+		color: var(--gray-400);
+		flex: 1;
+	}
+	.card a {
+		color: var(--link-color);
+		font-weight: 600;
+		text-decoration: none;
+	}
+	.card a:hover,
+	.card a:focus-visible {
+		text-decoration: underline;
+	}
+	@media (min-width: 50em) {
+		.services {
+			gap: 3.5rem;
+		}
+		h2 {
+			font-size: var(--text-4xl);
+		}
+		header {
+			font-size: var(--text-lg);
+		}
+		.grid {
+			grid-template-columns: repeat(4, 1fr);
+			gap: 1.5rem;
+		}
+		.card {
+			padding: 2rem;
+			border-radius: 1.5rem;
+		}
+	}
+</style>

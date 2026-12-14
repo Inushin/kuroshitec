@@ -1,34 +1,134 @@
 ---
 import '../styles/global.css';
+// Fuentes autoalojadas (rápidas y sin enviar la IP del visitante a Google)
+import '@fontsource/public-sans/latin-400.css';
+import '@fontsource/public-sans/latin-400-italic.css';
+import '@fontsource/public-sans/latin-700.css';
+import '@fontsource/rubik/latin-500.css';
+import '@fontsource/rubik/latin-600.css';
+import { SITE } from '../config/site';
 
 interface Props {
-	title?: string | undefined;
-	description?: string | undefined;
+	title?: string;
+	description?: string;
+	image?: string;
+	type?: 'website' | 'article';
+	noindex?: boolean;
+	publishedTime?: Date;
+	modifiedTime?: Date;
+	jsonLd?: Record<string, unknown>[];
 }
 
 const {
-	title = 'KuroShi Tec',
-	description = '¿Buscas modernizar tu negocio o hacer una idea realidad? KuroShi Tec es lo que estás buscando.',
+	title,
+	description = SITE.description,
+	image = SITE.ogImage,
+	type = 'website',
+	noindex = false,
+	publishedTime,
+	modifiedTime,
+	jsonLd = [],
 } = Astro.props;
+
+const fullTitle = title
+	? title.includes(SITE.name)
+		? title
+		: `${title} | ${SITE.name}`
+	: `${SITE.name} | ${SITE.tagline}`;
+const canonical = new URL(Astro.url.pathname, SITE.url).href;
+const ogImage = new URL(image, SITE.url).href;
+
+// Entidad (negocio) + sitio web: aparecen en todas las páginas
+const orgId = `${SITE.url}/#organization`;
+const graph = [
+	{
+		'@type': 'ProfessionalService',
+		'@id': orgId,
+		name: SITE.name,
+		url: SITE.url + '/',
+		logo: { '@type': 'ImageObject', url: `${SITE.url}/logo-512.png`, width: 512, height: 512 },
+		image: `${SITE.url}${SITE.ogImage}`,
+		email: SITE.email,
+		description: SITE.description,
+		slogan: 'La digitalización al alcance de cualquiera',
+		serviceType: ['Desarrollo web', 'Desarrollo de aplicaciones móviles', 'Software de gestión a medida'],
+		address: {
+			'@type': 'PostalAddress',
+			addressLocality: SITE.place.locality,
+			addressRegion: SITE.place.region,
+			addressCountry: SITE.place.country,
+		},
+		areaServed: [
+			{ '@type': 'City', name: SITE.place.locality },
+			{ '@type': 'AdministrativeArea', name: SITE.place.region },
+			{ '@type': 'Country', name: 'España' },
+		],
+		founder: {
+			'@type': 'Person',
+			name: SITE.founder,
+			jobTitle: 'Desarrollador de software',
+			sameAs: [SITE.social.linkedin, SITE.social.github],
+		},
+		sameAs: [SITE.social.linkedin, SITE.social.github],
+	},
+	{
+		'@type': 'WebSite',
+		'@id': `${SITE.url}/#website`,
+		url: SITE.url + '/',
+		name: SITE.name,
+		inLanguage: 'es-ES',
+		publisher: { '@id': orgId },
+	},
+	...jsonLd,
+];
+const structuredData = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(
+	/</g,
+	'\\u003c'
+);
 ---
 
 <meta charset="UTF-8" />
-<meta name="description" property="og:description" content={description} />
-<meta property="og:image" content="https://kuroshitec.com/assets/KS-LOGO.webp" />
-
-<meta name="viewport" content="width=device-width" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+{
+	noindex ? (
+		<meta name="robots" content="noindex, nofollow" />
+	) : (
+		<>
+			<meta name="robots" content="index, follow, max-image-preview:large" />
+			<link rel="canonical" href={canonical} />
+		</>
+	)
+}
 <meta name="generator" content={Astro.generator} />
-<title>{title}</title>
+<meta name="author" content={SITE.founder} />
+<meta name="theme-color" content="#7611a6" />
 
-<link rel="icon" type="image/png" href="/KST.webp" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link
-	href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,700;1,400&family=Rubik:wght@500;600&display=swap"
-	rel="stylesheet"
-/>
+<!-- Open Graph / redes sociales -->
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:locale" content={SITE.locale} />
+<meta property="og:type" content={type} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={ogImage} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+{publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
+{modifiedTime && <meta property="article:modified_time" content={modifiedTime.toISOString()} />}
+
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="sitemap" href="/sitemap-index.xml" />
+
+<script type="application/ld+json" set:html={structuredData} />
+
 <script is:inline>
-	// This code is inlined in the head to make dark mode instant & blocking.
+	// Inlined in the head to make dark mode instant & blocking.
 	const getThemePreference = () => {
 		if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
 			return localStorage.getItem('theme');

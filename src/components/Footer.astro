@@ -1,73 +1,136 @@
 ---
 import Icon from './Icon.astro';
+import { SITE } from '../config/site';
 const currentYear = new Date().getFullYear();
 ---
 
 <footer>
-	<div class="group">
+	<div class="cols">
+		<div class="col">
+			<p class="brand">{SITE.name}</p>
+			<p>Desarrollo web, apps y software a medida en {SITE.place.locality}, para toda España.</p>
+			<p class="socials">
+				<a href={SITE.social.github} rel="noopener">GitHub</a>
+				<a href={SITE.social.linkedin} rel="noopener">LinkedIn</a>
+			</p>
+		</div>
+		<nav class="col" aria-label="Secciones">
+			<p class="heading">Web</p>
+			<a href="/servicios/">Servicios</a>
+			<a href="/proyectos/">Proyectos</a>
+			<a href="/sobre-nosotros/">Sobre nosotros</a>
+			<a href="/contacto/">Contacto</a>
+		</nav>
+		<div class="col">
+			<p class="heading">Contacto</p>
+			<a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+			{SITE.whatsapp && <a href={`https://wa.me/${SITE.whatsapp}`} rel="noopener">WhatsApp</a>}
+			<a href="/moderniza-tu-negocio-en-burgos-con-kuroshitec/">Digitalizar tu negocio en Burgos</a>
+		</div>
+		<nav class="col" aria-label="Información legal">
+			<p class="heading">Legal</p>
+			<a href="/aviso-legal/">Aviso legal</a>
+			<a href="/politica-de-privacidad/">Política de privacidad</a>
+			<a href="/politica-de-cookies/">Política de cookies</a>
+			{SITE.analyticsId && <button type="button" data-cookie-settings>Configurar cookies</button>}
+		</nav>
+	</div>
+	<div class="bottom">
 		<p>
-			Designed & Developed in Portland with <a href="https://astro.build/">Astro</a>
+			Diseñado y desarrollado en {SITE.place.locality} con <a href="https://astro.build/" rel="noopener">Astro</a>
 			<Icon icon="rocket-launch" size="1.2em" />
 		</p>
-		<p>&copy; {currentYear} KuroShi Tec.</p>
+		<p>&copy; {currentYear} {SITE.name}.</p>
 	</div>
-	<p class="socials">
-		<a href="https://github.com/Inushin"> GitHub</a>
-		<a href="https://www.linkedin.com/in/aitor-sobera-ortiz-de-zarate/"> LinkedIn</a>
-	</p>
 </footer>
+
 <style>
 	footer {
 		display: flex;
 		flex-direction: column;
-		gap: 3rem;
+		gap: 2.5rem;
 		margin-top: auto;
-		padding: 3rem 2rem 3rem;
-		text-align: center;
+		padding: 3rem 1.5rem;
 		color: var(--gray-400);
 		font-size: var(--text-sm);
 	}
 
-	footer a {
+	.cols {
+		display: grid;
+		gap: 2rem;
+	}
+
+	.col {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+		align-items: flex-start;
+	}
+
+	.col p {
+		margin: 0;
+	}
+
+	.brand,
+	.heading {
+		font-family: var(--font-brand);
+		font-weight: 600;
+		color: var(--gray-200);
+	}
+
+	footer a,
+	footer button {
 		color: var(--gray-400);
 		text-decoration: 1px solid underline transparent;
 		text-underline-offset: 0.25em;
 		transition: text-decoration-color var(--theme-transition);
 	}
 
-	footer a:hover,
-	footer a:focus {
-		text-decoration-color: currentColor;
+	footer button {
+		padding: 0;
+		border: 0;
+		background: none;
+		font: inherit;
+		cursor: pointer;
 	}
 
-	.group {
-		display: flex;
-		flex-direction: column;
-		gap: 0.5rem;
+	footer a:hover,
+	footer a:focus-visible,
+	footer button:hover,
+	footer button:focus-visible {
+		text-decoration-color: currentColor;
 	}
 
 	.socials {
 		display: flex;
-		justify-content: center;
 		gap: 1rem;
-		flex-wrap: wrap;
+	}
+
+	.bottom {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+		padding-top: 1.5rem;
+		border-top: 1px solid var(--gray-800);
+	}
+
+	.bottom p {
+		margin: 0;
 	}
 
 	@media (min-width: 50em) {
 		footer {
+			padding: 3rem 5rem;
+		}
+
+		.cols {
+			grid-template-columns: 1.4fr 1fr 1.2fr 1fr;
+			gap: 3rem;
+		}
+
+		.bottom {
 			flex-direction: row;
 			justify-content: space-between;
-			padding: 2.5rem 5rem;
-		}
-
-		.group {
-			flex-direction: row;
-			gap: 1rem;
-			flex-wrap: wrap;
-		}
-
-		.socials {
-			justify-content: flex-end;
 		}
 	}
 </style>

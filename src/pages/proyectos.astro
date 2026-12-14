@@ -4,9 +4,10 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 import ContactCTA from '../components/ContactCTA.astro';
-import PortfolioPreview from '../components/PortfolioPreview.astro';
-import Hero from '../components/Hero.astro';
 import Grid from '../components/Grid.astro';
+import Hero from '../components/Hero.astro';
+import PortfolioPreview from '../components/PortfolioPreview.astro';
+import { breadcrumbs } from '../utils/seo';
 
 const projects = (await getCollection('work')).sort(
 	(a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf()
@@ -14,14 +15,15 @@ const projects = (await getCollection('work')).sort(
 ---
 
 <BaseLayout
-	title="Proyectos | KuroShi Tec"
-	description="Proyectos en los que hemos trabajado."
+	title="Proyectos de desarrollo web, apps y software"
+	description="Proyectos reales de desarrollo web, aplicaciones móviles y software de gestión en los que hemos trabajado: de clientes locales a grandes empresas."
+	jsonLd={[breadcrumbs([{ name: 'Inicio', path: '/' }, { name: 'Proyectos', path: '/proyectos/' }])]}
 >
 	<div class="stack gap-20">
-		<main class="wrapper stack gap-8">
+		<div class="wrapper stack gap-8">
 			<Hero
-				title="Proyectos en los que hemos trabajado:"
-				tagline="Durante estos últimos años, hemos participado en el desarrollo de numerosos proyectos provenientes desde clientes locales hasta grandes multinacionales."
+				title="Proyectos en los que hemos trabajado"
+				tagline="Algunos de los proyectos reales en los que hemos participado, desde clientes locales hasta grandes empresas."
 				align="start"
 			/>
 			<Grid variant="offset">
@@ -33,7 +35,7 @@ const projects = (await getCollection('work')).sort(
 					))
 				}
 			</Grid>
-		</main>
-		<ContactCTA />
+		</div>
+		<ContactCTA heading="¿Tienes un proyecto en mente?" text="Cuéntanos tu idea y vemos cómo hacerla realidad." />
 	</div>
 </BaseLayout>
